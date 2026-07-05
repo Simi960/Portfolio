@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shruti Jain — Zoho One Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#111a2e;
+    --ink-soft:#4a5568;
+    --line:#dde3ec;
+    --line-soft:#eef1f6;
+    --paper:#f8f9fb;
+    --card:#ffffff;
+    --navy:#1b2a4a;
+    --navy-soft:#eef0f6;
+    --teal:#2c7a7b;
+    --teal-soft:#e4f3f3;
+    --amber:#c97c1d;
+    --amber-soft:#faf1e2;
+    --grid-line: rgba(27,42,74,0.06);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter', sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.55;
+  }
+  h1,h2,h3,.display{ font-family:'Space Grotesk', sans-serif; }
+  code, .mono{ font-family:'JetBrains Mono', monospace; }
+  a{color:inherit;}
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(248,249,251,0.9);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 6vw;
+  }
+  nav .brand{ font-weight:600; font-size:15px; letter-spacing:0.2px; }
+  nav .brand .dot{ color:var(--teal); }
+  nav ul{ list-style:none; display:flex; gap:28px; margin:0; padding:0; }
+  nav button.navlink{
+    background:none; border:none; padding:0; cursor:pointer;
+    text-decoration:none; font-size:13px; font-weight:500; color:var(--ink-soft);
+    font-family:'Inter', sans-serif;
+  }
+  nav button.navlink:hover{ color:var(--navy); }
+  @media (max-width:720px){ nav ul{ gap:14px; } nav button.navlink{ font-size:12px; } }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:var(--navy);
+    color:#f2f4f8;
+    padding:72px 6vw 56px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size:36px 36px;
+    background-color:transparent;
+    opacity:0.35;
+    mix-blend-mode:overlay;
+  }
+  .hero-inner{ position:relative; max-width:980px; margin:0 auto; text-align:center; display:flex; flex-direction:column; align-items:center; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px; letter-spacing:0.5px;
+    color:#9fd8d8;
+    border:1px solid rgba(159,216,216,0.35);
+    padding:5px 12px; border-radius:999px;
+    margin-bottom:22px;
+  }
+  .eyebrow .pulse{ width:6px; height:6px; border-radius:50%; background:#4fd1c5; box-shadow:0 0 0 0 rgba(79,209,197,0.6); animation:pulse 2s infinite; }
+  @keyframes pulse{
+    0%{ box-shadow:0 0 0 0 rgba(79,209,197,0.5);}
+    70%{ box-shadow:0 0 0 8px rgba(79,209,197,0);}
+    100%{ box-shadow:0 0 0 0 rgba(79,209,197,0);}
+  }
+  .hero h1{ font-size:clamp(34px,5vw,54px); margin:0 0 10px; font-weight:700; line-height:1.05; }
+  .hero .role{ font-size:clamp(15px,2vw,18px); color:#c7d0e0; margin:0 0 26px; font-weight:500; }
+  .hero p.lede{ max-width:640px; color:#c7d0e0; font-size:15px; margin:0 auto 30px; }
+  .hero-links{ display:flex; flex-wrap:wrap; gap:12px; margin-bottom:40px; justify-content:center; }
+  .hero-links a{
+    text-decoration:none; font-size:13px; font-weight:500;
+    background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16);
+    padding:9px 16px; border-radius:8px; display:inline-flex; align-items:center; gap:7px;
+    transition:background .15s ease, transform .15s ease;
+  }
+  .hero-links a:hover{ background:rgba(255,255,255,0.13); transform:translateY(-1px); }
+  .stat-strip{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:10px; overflow:hidden;
+    width:100%; max-width:720px;
+  }
+  .stat-strip > div{ display:flex; flex-direction:column; }
+  .stat-strip div div{ background:rgba(19,29,52,0.55); padding:16px 18px; display:flex; align-items:center; justify-content:center; text-align:center; }
+  .stat-strip .num{ font-family:'Space Grotesk',sans-serif; font-size:22px; font-weight:700; color:#fff; flex:0 0 auto; }
+  .stat-strip .lbl{ font-size:11px; color:#a9b5cc; flex:1 1 auto; min-height:2.6em; }
+  @media (max-width:640px){ .stat-strip{ grid-template-columns:repeat(2,1fr); } }
+
+  /* ---------- Sections ---------- */
+  section{ padding:64px 6vw; max-width:1080px; margin:0 auto; scroll-margin-top:70px; }
+  .section-head{ margin-bottom:34px; }
+  .section-head .tag{
+    font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:1px;
+    text-transform:uppercase; color:var(--teal); display:block; margin-bottom:8px;
+  }
+  .section-head h2{ font-size:28px; margin:0; }
+
+  /* ---------- Skills ---------- */
+  .skill-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:18px; align-items:stretch; }
+  @media (max-width:640px){ .skill-grid{ grid-template-columns:1fr; } }
+  .skill-card{ background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px 22px; }
+  .skill-card h3{ font-size:14px; margin:0 0 12px; }
+  .skill-card ul{ margin:0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:7px; }
+  .skill-card li{
+    font-size:12px; font-family:'JetBrains Mono',monospace;
+    background:var(--navy-soft); color:var(--navy);
+    padding:4px 10px; border-radius:6px;
+  }
+
+  /* ---------- Experience ---------- */
+  .exp-card{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:26px 28px; position:relative;
+  }
+  .exp-head{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+  .exp-head h3{ font-size:17px; margin:0; }
+  .exp-head .role{ color:var(--ink-soft); font-size:13px; margin-top:3px; }
+  .exp-head .when{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--teal); white-space:nowrap; }
+  .exp-card ul{ margin:0; padding-left:18px; font-size:14px; color:#2b3550; }
+  .exp-card li{ margin-bottom:8px; }
+  .exp-card li:last-child{ margin-bottom:0; }
+
+  /* ---------- Projects ---------- */
+  .project{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    margin-bottom:22px; overflow:hidden;
+  }
+  .project-top{ padding:26px 28px 20px; }
+  .flow-line{
+    display:flex; align-items:center; gap:10px; margin-bottom:16px;
+    font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink-soft);
+  }
+  .flow-line .node{ background:var(--teal-soft); color:var(--teal); padding:4px 10px; border-radius:6px; font-weight:500; }
+  .flow-line .arrow{ color:var(--line); font-size:14px; }
+  .project h3{ font-size:19px; margin:0 0 6px; }
+  .project .subtitle{ font-size:13px; color:var(--ink-soft); margin-bottom:16px; }
+  .project .obj{ font-size:14.5px; color:#2b3550; margin-bottom:18px; max-width:760px; }
+  .pill-row{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:6px; }
+  .pill{
+    font-size:11.5px; font-family:'JetBrains Mono',monospace;
+    background:var(--navy-soft); color:var(--navy);
+    padding:4px 10px; border-radius:999px;
+  }
+  .pill.amber{ background:var(--amber-soft); color:var(--amber); }
+
+  details{ border-top:1px solid var(--line-soft); }
+  summary{
+    cursor:pointer; list-style:none; padding:16px 28px;
+    font-size:13px; font-weight:600; color:var(--navy);
+    display:flex; align-items:center; gap:8px;
+    user-select:none;
+  }
+  summary::-webkit-details-marker{ display:none; }
+  summary::before{
+    content:"+"; font-family:'JetBrains Mono',monospace; font-weight:700;
+    color:var(--teal); font-size:15px; width:16px; text-align:center;
+  }
+  details[open] summary::before{ content:"–"; }
+  .details-body{ padding:0 28px 26px; }
+  .step{ display:flex; gap:14px; padding:14px 0; border-top:1px solid var(--line-soft); }
+  .step:first-child{ border-top:none; }
+  .step .num{
+    font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--teal);
+    background:var(--teal-soft); width:26px; height:26px; border-radius:7px;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px;
+  }
+  .step .txt strong{ display:block; font-size:13.5px; margin-bottom:3px; }
+  .step .txt span{ font-size:13px; color:var(--ink-soft); }
+  .note{
+    margin-top:14px; font-size:12.5px; color:var(--amber);
+    background:var(--amber-soft); border-radius:8px; padding:10px 14px;
+  }
+  .outcome-list{ margin:0; padding-left:18px; font-size:13.5px; color:#2b3550; }
+  .outcome-list li{ margin-bottom:6px; }
+  .proj-link{
+    display:inline-flex; align-items:center; gap:6px; margin-top:14px;
+    font-size:12.5px; font-weight:600; color:var(--teal); text-decoration:none;
+  }
+  .proj-link:hover{ text-decoration:underline; }
+
+  /* ---------- Education / Awards ---------- */
+  .two-col{ display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:stretch; }
+  @media (max-width:720px){ .two-col{ grid-template-columns:1fr; } }
+  .info-card{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:26px 26px; display:flex; flex-direction:column; }
+  .info-card h3{ font-size:15px; margin:0 0 6px; }
+  .info-card p{ font-size:13px; color:var(--ink-soft); margin:0; }
+  .award{ display:flex; gap:12px; padding:10px 0; border-top:1px solid var(--line-soft); }
+  .award:first-child{ border-top:none; padding-top:0; }
+  .award .mark{ color:var(--amber); font-size:14px; margin-top:1px; }
+  .award .txt{ font-size:13px; color:#2b3550; }
+  .award .txt b{ display:block; font-size:13.5px; color:var(--ink); }
+
+  /* Education card specific */
+  .edu-card{ justify-content:space-between; }
+  .edu-icon{
+    width:40px; height:40px; border-radius:9px;
+    background:var(--teal-soft); color:var(--teal);
+    display:flex; align-items:center; justify-content:center;
+    font-size:18px; margin-bottom:16px;
+  }
+  .edu-degree{ font-size:15px; font-weight:600; margin:0 0 4px; }
+  .edu-school{ font-size:13px; color:var(--ink-soft); margin:0 0 20px; }
+  .edu-stats{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden; margin-bottom:20px; }
+  .edu-stats div{ background:var(--card); padding:14px 16px; }
+  .edu-stats .num{ font-family:'Space Grotesk',sans-serif; font-size:18px; font-weight:700; color:var(--navy); }
+  .edu-stats .lbl{ font-size:11px; color:var(--ink-soft); margin-top:2px; }
+  .edu-langs{ margin-top:auto; }
+  .edu-langs .lbl-tag{ font-size:11px; font-family:'JetBrains Mono',monospace; text-transform:uppercase; letter-spacing:0.5px; color:var(--ink-soft); margin-bottom:8px; display:block; }
+  .lang-pill-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .lang-pill{ font-size:12px; background:var(--navy-soft); color:var(--navy); padding:5px 12px; border-radius:999px; }
+
+  .awards-card h3{ font-size:15px; margin:0 0 18px; }
+
+  footer{
+    background:var(--navy); color:#c7d0e0; text-align:center;
+    padding:40px 6vw; font-size:13px;
+  }
+  footer a{ color:#9fd8d8; text-decoration:none; font-weight:500; }
+  footer a:hover{ text-decoration:underline; }
+  footer .sig{ font-family:'JetBrains Mono',monospace; font-size:11px; color:#6b7896; margin-top:16px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">Shruti Jain <span class="dot">·</span> Zoho Developer</div>
+  <ul>
+    <li><button class="navlink" data-target="skills">Skills</button></li>
+    <li><button class="navlink" data-target="experience">Experience</button></li>
+    <li><button class="navlink" data-target="projects">Projects</button></li>
+    <li><button class="navlink" data-target="education">Education</button></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow"><span class="pulse"></span> AVAILABLE FOR ZOHO PROJECTS</div>
+    <h1>Shruti Jain</h1>
+    <p class="role">Zoho Developer · Zoho CRM &amp; Creator Specialist · Deluge Automation Expert</p>
+    <p class="lede">I build the automations that quietly hold a business together — webhooks that sync systems in real time, blueprints that enforce process, and integrations that turn manual handoffs into a single click.</p>
+    <div class="hero-links">
+      <a href="mailto:jainsimi960@gmail.com">✉ jainsimi960@gmail.com</a>
+      <a href="tel:+919399711857">☎ +91-9399711857</a>
+      <a href="https://www.linkedin.com/in/shruti-jain-058a0730b/" target="_blank" rel="noopener">in LinkedIn</a>
+    </div>
+    <div class="stat-strip">
+      <div><div class="num">4 yrs</div><div class="lbl">Zoho platform experience</div></div>
+      <div><div class="num">20+</div><div class="lbl">Workflows automated</div></div>
+      <div><div class="num">60%</div><div class="lbl">Manual effort reduced</div></div>
+      <div><div class="num">3</div><div class="lbl">Awards at TCS</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="skills">
+  <div class="section-head">
+    <h2>Skills</h2>
+  </div>
+  <div class="skill-grid">
+    <div class="skill-card">
+      <h3>Zoho Platform</h3>
+      <ul>
+        <li>CRM implementation</li><li>Creator apps</li><li>Analytics dashboards</li>
+        <li>Flow orchestration</li><li>Forms + CRM integration</li><li>Desk / Books</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <h3>Automation &amp; Scripting</h3>
+      <ul>
+        <li>Deluge scripting</li><li>Workflow automation</li><li>Blueprints</li>
+        <li>Layout &amp; validation rules</li><li>Multi-level approvals</li><li>Data migration</li><li>Widgets</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <h3>Integrations &amp; APIs</h3>
+      <ul>
+        <li>Bi-directional REST APIs</li><li>Webhooks</li><li>IMAP email sync</li>
+        <li>SalesHandy</li><li>Ironclad</li><li>Zoho Sign / Desk / Invoice</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <h3>Other Technical</h3>
+      <ul>
+        <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>React.js</li><li>Core Java</li><li>DSA</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-head">
+    <h2>Experience</h2>
+  </div>
+  <div class="exp-card">
+    <div class="exp-head">
+      <div>
+        <h3>Tata Consultancy Services</h3>
+        <div class="role">Software Engineer, Zoho One Implementation — Indore, India</div>
+      </div>
+      <div class="when">Jul 2022 — Present</div>
+    </div>
+    <ul>
+      <li>Developed and customized solutions across Zoho CRM, Creator, Analytics, Forms, Flow, Books, and Desk for a US-based media client.</li>
+      <li>Built advanced automation using Deluge functions and client scripts — automated 20+ workflows, reducing manual effort by 60%.</li>
+      <li>Designed workflows, blueprints, layout rules, and validation logic to enforce data integrity and approval governance.</li>
+      <li>Implemented custom integrations with SalesHandy and Ironclad via REST APIs; built dashboards in Zoho Analytics for stakeholder reporting.</li>
+      <li>Partnered directly with US-based stakeholders across time zones for requirement gathering, solution design, and delivery.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-head">
+    <h2>Projects</h2>
+  </div>
+
+  <!-- PROJECT 1 -->
+  <div class="project">
+    <div class="project-top">
+      <div class="flow-line"><span class="node">Zoho Creator</span><span class="arrow">→</span><span class="node">Zoho CRM</span><span class="arrow">→</span><span class="node">Slack</span></div>
+      <h3>Customer Registration Synchronization</h3>
+      <div class="subtitle">Zoho Creator → Zoho CRM · Deduplication using Email as Unique Key</div>
+      <p class="obj">Automate customer onboarding by syncing form submissions from Zoho Creator into Zoho CRM as Leads/Contacts, without creating duplicate records, while preserving CRM's native automation lifecycle (workflows, blueprint, notifications).</p>
+      <div class="pill-row">
+        <span class="pill">Zoho Creator</span><span class="pill">CRM REST API</span><span class="pill">Deluge</span>
+        <span class="pill">Workflow Rules</span><span class="pill">Blueprint</span><span class="pill">Slack Integration</span>
+      </div>
+      <a class="proj-link" href="https://creatorapp.zohopublic.in/jainsimi960909/customer-registeration/form-perma/Customer_Registeration_Form/xg7mN2u1ZAEENyy8MyUOQMth5tR8Vx4C8z32XM61dahHUwCQGqKdEhBHE4HpsFkD9gFNUvtgDOUgzqVQqahn2hO6bgTA9ZgBv8O2" target="_blank" rel="noopener">View live Creator app →</a>
+    </div>
+    <details>
+      <summary>Step-by-step implementation</summary>
+      <div class="details-body">
+        <div class="step"><span class="num">1</span><div class="txt"><strong>Parent Account form with imported data</strong><span>The Parent Account Form holds the master list of customer accounts, already imported, and its report powers the lookup field on the Registration Form.</span></div></div>
+        <div class="step"><span class="num">2</span><div class="txt"><strong>Parent Account lookup field</strong><span>The Customer Registration Form's "Parent Account Name" field is a lookup sourced from the Parent Account Form, forcing selection of an existing account rather than free text.</span></div></div>
+        <div class="step"><span class="num">3</span><div class="txt"><strong>Success page on submission</strong><span>On successful submission, the user is redirected to a custom Success Page confirming receipt, while the CRM sync and Slack notification process in the background.</span></div></div>
+        <div class="step"><span class="num">4</span><div class="txt"><strong>Submission triggers workflow</strong><span>An "On Submit" workflow runs a Deluge function that searches CRM by email — updating an existing record or creating a new one and mapping in the selected Parent Account.</span></div></div>
+        <div class="step"><span class="num">5</span><div class="txt"><strong>Slack notification on record creation</strong><span>An "On Create" Workflow Rule uses CRM's native Slack integration to alert the sales team in real time of the new registration.</span></div></div>
+        <div class="step"><span class="num">6</span><div class="txt"><strong>Record enters Blueprint at "New" stage</strong><span>The same Deluge function sets the Blueprint-linked status field so the record automatically enters the Blueprint at its starting stage on creation.</span></div></div>
+        <div style="margin-top:18px;">
+          <strong style="font-size:13px;">Outcome</strong>
+          <ul class="outcome-list" style="margin-top:10px;">
+            <li>Eliminated manual data entry between Creator and CRM with zero duplicate records</li>
+            <li>Enforced data consistency using a Parent Account lookup field</li>
+            <li>Improved user experience with an instant Success Page on submission</li>
+            <li>Enabled real-time sales visibility through automated Slack notifications</li>
+            <li>Ensured records followed a defined process lifecycle via Blueprint staging</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- PROJECT 2 -->
+  <div class="project">
+    <div class="project-top">
+      <div class="flow-line"><span class="node">Zoho Creator</span><span class="arrow">⇄</span><span class="node">Zoho Sign</span><span class="arrow">→</span><span class="node">Customer</span></div>
+      <h3>Contract Signed Automation</h3>
+      <div class="subtitle">Zoho Creator + Zoho Sign</div>
+      <p class="obj">Since the CRM trial edition doesn't support Deluge-based Custom Functions in Workflow Rules, this automation was built entirely in Zoho Creator, integrating with Zoho Sign via API — sending a document for signature, tracking status in real time, and notifying the customer once signed.</p>
+      <div class="pill-row">
+        <span class="pill">Zoho Creator</span><span class="pill">Zoho Sign API</span><span class="pill">Custom Buttons</span>
+        <span class="pill">Deluge</span><span class="pill">Creator Connections</span>
+      </div>
+      <a class="proj-link" href="https://creatorapp.zohopublic.in/jainsimi960909/nda-management/form-perma/Visitor_Details/rdzy3SWdxeBVHbXABb6FyGzB7as7h8JKRyg3rOXmuea14TwH5VgAX93sxHNXBTTSXju8QS5b58fkPZB6f8zqPCmHbSt9BPVgTfAP" target="_blank" rel="noopener">View live Creator app →</a>
+    </div>
+    <details>
+      <summary>Step-by-step implementation</summary>
+      <div class="details-body">
+        <div class="step"><span class="num">1</span><div class="txt"><strong>Visitor form submitted</strong><span>A Visitor Form captures name, email, and phone — the source record for the signing process.</span></div></div>
+        <div class="step"><span class="num">2</span><div class="txt"><strong>"Send Document" button on the report</strong><span>Each submitted record shows a custom button that initiates the signature request directly from the report.</span></div></div>
+        <div class="step"><span class="num">3</span><div class="txt"><strong>File upload form with visitor lookup</strong><span>Clicking the button opens a form with a lookup to the Visitor Form (auto-fetching email) and a file upload field for the contract.</span></div></div>
+        <div class="step"><span class="num">4</span><div class="txt"><strong>Submission triggers Zoho Sign request</strong><span>An "On Submit" workflow runs a Deluge function that sends the document to Zoho Sign, using the visitor's name and email as recipient.</span></div></div>
+        <div class="step"><span class="num">5</span><div class="txt"><strong>Redirect to Visitor Details report</strong><span>The user lands on a report showing a Document Status field (Draft / In Progress / Completed).</span></div></div>
+        <div class="step"><span class="num">6</span><div class="txt"><strong>"Get Status" button — real-time check</strong><span>Calls Zoho Sign's API to fetch the current status and updates the record accordingly.</span></div></div>
+        <div class="step"><span class="num">7</span><div class="txt"><strong>Status branch — pending or signed</strong><span>Pending records simply wait; completed ("signed") records move on to the notification step.</span></div></div>
+        <div class="step"><span class="num">8</span><div class="txt"><strong>Signed document emailed to customer</strong><span>Once signed, a Deluge function downloads the completed document from Zoho Sign and emails it to the customer as confirmation.</span></div></div>
+        <div style="margin-top:18px;">
+          <strong style="font-size:13px;">Outcome</strong>
+          <ul class="outcome-list" style="margin-top:10px;">
+            <li>Automated contract dispatch for e-signature without manual document handling</li>
+            <li>Enabled real-time visibility into signature status without checking Zoho Sign separately</li>
+            <li>Eliminated manual follow-up by auto-notifying the customer once signed</li>
+            <li>Tied document tracking directly to the visitor record for easy reference</li>
+            <li>Demonstrated a working workaround for CRM trial limitations using Creator's full Deluge access</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- PROJECT 3 -->
+  <div class="project">
+    <div class="project-top">
+      <div class="flow-line"><span class="node">SalesHandy</span><span class="arrow">⇄</span><span class="node">Zoho CRM</span><span class="arrow">→</span><span class="node">Slack / Email</span></div>
+      <h3>CRM ↔ Cold Email Tool Sync</h3>
+      <div class="subtitle">Bidirectional Integration · Webhook-Driven · Compliance-Aware</div>
+      <p class="obj">Automates the flow of prospect replies and subscription status between SalesHandy and Zoho CRM, so replies are captured, qualified, and routed without manual work, and unsubscribes stay in sync on both sides to protect deliverability and compliance.</p>
+      <div class="pill-row">
+        <span class="pill">Contacts &amp; Accounts modules</span><span class="pill">Fuzzy match</span><span class="pill">Blueprint</span>
+        <span class="pill">Workflow Rules</span><span class="pill">Tags &amp; Tasks</span><span class="pill">Deluge functions</span>
+      </div>
+      <div class="pill-row">
+        <span class="pill amber">SalesHandy webhooks</span><span class="pill amber">SalesHandy REST API</span>
+        <span class="pill amber">Slack webhook</span><span class="pill amber">Email notifications</span>
+      </div>
+    </div>
+    <details>
+      <summary>Step-by-step implementation</summary>
+      <div class="details-body">
+        <div class="step"><span class="num">1</span><div class="txt"><strong>Integrate SalesHandy with Zoho</strong><span>Set up the webhook in SalesHandy pointing to the Zoho Deluge function endpoint, so reply and unsubscribe events push over automatically.</span></div></div>
+        <div class="step"><span class="num">2</span><div class="txt"><strong>Enable the reply trigger</strong><span>Configured the webhook to fire on the Reply Received event, triggering the Deluge function in real time.</span></div></div>
+        <div class="step"><span class="num">3</span><div class="txt"><strong>Existing contact match and update</strong><span>Matches on email, updates marketing status/source/sequence, sets Academic Insights or Student Connect fields by sequence name, refreshes SalesHandy tags, and creates a follow-up task.</span></div></div>
+        <div class="step"><span class="num">4</span><div class="txt"><strong>New contact creation with account fuzzy match</strong><span>If no contact match, fuzzy-searches Accounts by name — an exact match creates and links the Contact with tags, a Note, and a task; no match triggers an email + Slack alert for manual review.</span></div></div>
+        <div class="step"><span class="num">5</span><div class="txt"><strong>CRM → SalesHandy unsubscribe sync</strong><span>On CRM unsubscribe, updates tags, looks up the prospect ID via SalesHandy's API, and PATCHes their status to unsubscribed there too.</span></div></div>
+        <div class="step"><span class="num">6</span><div class="txt"><strong>SalesHandy → CRM unsubscribe sync</strong><span>On SalesHandy's "prospect-unsubscribed" webhook, matches the Contact by email and swaps in an "Unsubscribe" tag — completing the reverse sync.</span></div></div>
+        <div style="margin-top:18px;">
+          <strong style="font-size:13px;">Outcome</strong>
+          <ul class="outcome-list" style="margin-top:10px;">
+            <li>Real-time sync between the outreach tool and CRM — no manual updates</li>
+            <li>Improved sales visibility into prospect engagement</li>
+            <li>Unsubscribed prospects automatically protected from further contact on either side, keeping the sync compliant</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="education">
+  <div class="section-head">
+    <h2>Education &amp; Recognition</h2>
+  </div>
+  <div class="two-col">
+    <div class="info-card edu-card">
+      <div class="edu-icon">🎓</div>
+      <h3 class="edu-degree">B.Tech in Computer Science</h3>
+      <p class="edu-school">Shri Vaishnav Institute of Information Technology · 2018 – 2022</p>
+      <div class="edu-stats">
+        <div><div class="num">8.27/10</div><div class="lbl">CGPA</div></div>
+        <div><div class="num">2022</div><div class="lbl">Graduated</div></div>
+      </div>
+      <div class="edu-langs">
+        <span class="lbl-tag">Languages</span>
+        <div class="lang-pill-row">
+          <span class="lang-pill">English — Fluent</span>
+          <span class="lang-pill">Hindi — Native</span>
+        </div>
+      </div>
+    </div>
+    <div class="info-card awards-card">
+      <h3>Awards at TCS</h3>
+      <div class="award"><span class="mark">★</span><div class="txt"><b>Service &amp; Commitment Award</b>Recognized for consistent, on-time delivery and client satisfaction.</div></div>
+      <div class="award"><span class="mark">★</span><div class="txt"><b>Contextual Master Award</b>Acknowledged for deep Zoho platform expertise and end-to-end solution design.</div></div>
+      <div class="award"><span class="mark">★</span><div class="txt"><b>Special Initiative Award</b>Recognized for proactively identifying and implementing process automation improvements.</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>Let's talk about your next Zoho automation.</div>
+  <div style="margin-top:10px;">
+    <a href="mailto:jainsimi960@gmail.com">jainsimi960@gmail.com</a> &nbsp;·&nbsp;
+    <a href="tel:+919399711857">+91-9399711857</a> &nbsp;·&nbsp;
+    <a href="https://www.linkedin.com/in/shruti-jain-058a0730b/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('nav button.navlink').forEach(btn => {
+  btn.addEventListener('click', function(){
+    const target = document.getElementById(this.dataset.target);
+    if(target){
+      const navHeight = document.querySelector('nav').offsetHeight;
+      const top = target.getBoundingClientRect().top + window.scrollY - navHeight - 12;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
