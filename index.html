@@ -342,6 +342,47 @@
     <h2>Projects</h2>
   </div>
 
+  <!-- PROJECT 0 (NEW) -->
+  <div class="project">
+    <div class="project-top">
+      <div class="flow-line"><span class="node">Node.js / Express</span><span class="arrow">⇄</span><span class="node">Zoho Catalyst</span><span class="arrow">→</span><span class="node">Datastore / Stratus</span></div>
+      <h3>Zoho Catalyst User Management System</h3>
+      <div class="subtitle">Zoho Catalyst · Node.js · Express.js · JWT Authentication</div>
+      <p class="obj">Developed a secure backend application using Zoho Catalyst Functions and Node.js to manage user authentication and profile operations. The application exposes REST APIs for user registration, login, profile retrieval, password management, and profile image uploads while integrating with Zoho Catalyst services such as Datastore, ZCQL, and Stratus.</p>
+      <div class="pill-row">
+        <span class="pill">Zoho Catalyst</span><span class="pill">Node.js</span><span class="pill">Express.js</span>
+        <span class="pill">JWT Authentication</span><span class="pill">bcrypt</span>
+      </div>
+      <div class="pill-row">
+        <span class="pill amber">Express Validator</span><span class="pill amber">Multer</span>
+        <span class="pill amber">ZCQL</span><span class="pill amber">Catalyst Datastore</span><span class="pill amber">Catalyst Stratus</span>
+      </div>
+    </div>
+    <details>
+      <summary>Step-by-step implementation</summary>
+      <div class="details-body">
+        <div class="step"><span class="num">1</span><div class="txt"><strong>User registration API</strong><span>Built a REST API for user registration, validating the request payload with Express Validator and checking for existing email to prevent duplicate registrations.</span></div></div>
+        <div class="step"><span class="num">2</span><div class="txt"><strong>Password security</strong><span>Secured passwords using bcrypt hashing before storing them in Catalyst Datastore, so raw passwords are never persisted.</span></div></div>
+        <div class="step"><span class="num">3</span><div class="txt"><strong>JWT-based authentication</strong><span>Implemented JWT-based authentication, generating access tokens on successful login and issuing them for use on subsequent requests.</span></div></div>
+        <div class="step"><span class="num">4</span><div class="txt"><strong>Protected routes via middleware</strong><span>Built custom authentication middleware that verifies the JWT before allowing access to secured endpoints, protecting private APIs from unauthorized use.</span></div></div>
+        <div class="step"><span class="num">5</span><div class="txt"><strong>Authenticated profile retrieval</strong><span>Developed an API to fetch authenticated user details, using the JWT payload to identify the logged-in user and querying Catalyst Datastore via ZCQL.</span></div></div>
+        <div class="step"><span class="num">6</span><div class="txt"><strong>Change password flow</strong><span>Verified the user's existing password with bcrypt, then re-hashed and updated the new password in the database, keeping password handling one-way throughout.</span></div></div>
+        <div class="step"><span class="num">7</span><div class="txt"><strong>Profile image upload</strong><span>Implemented file upload with Multer, pushing images to Catalyst Stratus and storing the file reference in Catalyst Datastore with generated unique file names to avoid conflicts.</span></div></div>
+        <div class="step"><span class="num">8</span><div class="txt"><strong>Centralized request validation</strong><span>Used middleware for request validation across endpoints, returning meaningful validation messages for invalid requests and centralizing the logic for maintainability.</span></div></div>
+        <div style="margin-top:18px;">
+          <strong style="font-size:13px;">Outcome</strong>
+          <ul class="outcome-list" style="margin-top:10px;">
+            <li>Delivered a secure, fully self-contained authentication system on Zoho Catalyst</li>
+            <li>Eliminated plaintext password storage through consistent bcrypt hashing</li>
+            <li>Protected private endpoints end-to-end with JWT verification middleware</li>
+            <li>Enabled profile image handling via Catalyst Stratus with conflict-free file naming</li>
+            <li>Centralized validation for consistent, maintainable API error handling</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </div>
+
   <!-- PROJECT 1 -->
   <div class="project">
     <div class="project-top">
